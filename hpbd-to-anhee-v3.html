@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Sinh Nhật Anhee</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome cho icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* CSS tuỳ chỉnh cho các hiệu ứng */
+        :root {
+            --primary-pink: #ffb6c1;
+            --dark-pink: #ff69b4;
+            --bg-color: #fff0f5;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg-color);
+            overflow: hidden; /* Ẩn thanh cuộn để bóng bay bay tự do */
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .romantic-font {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* --- Hiệu ứng Bóng bay --- */
+        .balloon {
+            position: absolute;
+            bottom: -150px;
+            width: 50px;
+            height: 65px;
+            background-color: rgba(255, 105, 180, 0.7);
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            box-shadow: inset -10px -10px 0 rgba(0, 0, 0, 0.07);
+            animation: floatUp 15s infinite ease-in;
+            z-index: 0;
+        }
+
+        .balloon::before {
+            content: "▲";
+            font-size: 10px;
+            color: rgba(255, 105, 180, 0.7);
+            display: block;
+            text-align: center;
+            width: 100%;
+            position: absolute;
+            bottom: -8px;
+        }
+        
+        .balloon::after {
+            content: "";
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            width: 1px;
+            height: 45px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-120vh) rotate(15deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* --- Màn hình Hộp quà & Password --- */
+        #gift-screen {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #ffe4e1, #ffb6c1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 50;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .gift-box-container {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            position: relative;
+            /* Thêm hiệu ứng phát sáng thu hút */
+            animation: pulse-glow 2s infinite;
+        }
+
+        @keyframes pulse-glow {
+            0% { filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.4)); }
+            50% { filter: drop-shadow(0 0 25px rgba(255, 105, 180, 0.8)); }
+            100% { filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.4)); }
+        }
+
+        .gift-box-container:hover {
+            transform: scale(1.05) rotate(-3deg);
+            animation: none; /* Tắt phát sáng khi hover */
+        }
+
+        /* Vẽ hộp quà bằng CSS (Được làm đẹp hơn) */
+        .gift-box {
+            width: 150px;
+            height: 120px;
+            background: linear-gradient(135deg, #ff7eb3, #ff758c);
+            position: relative;
+            border-radius: 8px;
+            box-shadow: inset 0 -10px 20px rgba(0,0,0,0.1), 0 15px 25px rgba(0,0,0,0.2);
+        }
+        
+        .gift-lid {
+            width: 160px;
+            height: 35px;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            position: absolute;
+            top: -35px;
+            left: -5px;
+            border-radius: 8px 8px 3px 3px;
+            box-shadow: 0 6px 10px rgba(0,0,0,0.15);
+            transition: transform 0.5s ease, opacity 0.5s ease;
+            transform-origin: bottom center;
+            z-index: 2;
+        }
+
+        .gift-box-container.opening .gift-lid {
+            transform: rotateX(180deg) translateY(-30px);
+            opacity: 0;
+        }
+
+        .gift-ribbon-vertical {
+            position: absolute;
+            width: 24px;
+            height: 100%;
+            background: linear-gradient(to right, #ffd700, #ffb142, #ffd700);
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        }
+
+        .gift-ribbon-horizontal {
+            position: absolute;
+            width: 100%;
+            height: 24px;
+            background: linear-gradient(to bottom, #ffd700, #ffb142, #ffd700);
+            top: 50%;
+            transform: translateY(-50%);
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        }
+        
+        .gift-bow {
+            position: absolute;
+            top: -45px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            z-index: 3;
+        }
+        
+        .bow-left, .bow-right {
+            width: 35px;
+            height: 35px;
+            border: 6px solid #ffb142;
+            border-radius: 50% 50% 0 50%;
+            transform: rotate(-45deg);
+            box-shadow: inset 2px 2px 5px rgba(0,0,0,0.1);
+        }
+        .bow-right {
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(45deg);
+        }
+
+        /* Thẻ tag tên đính kèm hộp quà */
+        .gift-tag {
+            position: absolute;
+            top: 15px;
+            right: -30px;
+            width: 45px;
+            height: 65px;
+            background: #fffafa;
+            border-radius: 5px;
+            transform: rotate(15deg);
+            box-shadow: 2px 4px 8px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Dancing Script', cursive;
+            color: #ff1493;
+            font-size: 16px;
+            font-weight: bold;
+            z-index: 1;
+        }
+
+        .gift-tag::before {
+            content: '';
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 8px;
+            background: #ff758c;
+            border-radius: 50%;
+            box-shadow: inset 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        /* Form Password */
+        #password-form {
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        #password-form.active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* --- Sách (Flipbook) --- */
+        #book-screen {
+            display: none;
+            width: 90vw;
+            max-width: 800px;
+            height: 70vh;
+            max-height: 600px;
+            position: relative;
+            z-index: 10;
+            perspective: 1200px; /* Tạo chiều sâu cho hiệu ứng lật */
+        }
+
+        .book {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            background-color: transparent;
+            /* Tạo gáy sách */
+            box-shadow: inset 5px 0 20px rgba(0,0,0,0.1), 0 10px 30px rgba(0,0,0,0.3);
+            border-radius: 10px;
+        }
+
+        .page {
+            position: absolute;
+            top: 0;
+            right: 0; /* Trang lật từ phải qua trái (như sách thật) */
+            width: 50%; /* Mỗi trang chiếm một nửa sách */
+            height: 100%;
+            background: #fff;
+            transform-origin: left center; /* Điểm tựa lật ở cạnh trái của trang (gáy sách) */
+            transition: transform 1s cubic-bezier(0.645, 0.045, 0.355, 1);
+            transform-style: preserve-3d;
+            border: 1px solid #e2e8f0;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.05);
+            /* Nếu không lật, trang nằm bẹp */
+            transform: rotateY(0deg); 
+            z-index: 1; /* Mặc định */
+        }
+
+        /* Trang bên trái (cố định) */
+        .page.left-page {
+            right: auto;
+            left: 0;
+            transform-origin: right center;
+            border-right: none;
+            z-index: 0;
+        }
+
+        /* Mặt trước và mặt sau của một trang lật */
+        .front, .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden; /* Ẩn mặt sau khi nhìn từ mặt trước và ngược lại */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            background-color: #fff;
+            background-image: radial-gradient(circle, #fff, #fef2f2); /* Nền giấy hơi hồng nhẹ */
+        }
+
+        /* Mặt sau bị lật ngược 180 độ mặc định để khi trang lật, nó sẽ ngửa lên */
+        .back {
+            transform: rotateY(180deg);
+            /* Tạo bóng đổ cho mặt sau để trông thật hơn */
+            box-shadow: inset -5px 0 15px rgba(0,0,0,0.05);
+        }
+
+        .front {
+             box-shadow: inset 5px 0 15px rgba(0,0,0,0.05);
+        }
+
+        /* Trạng thái lật trang (Dành cho trang bên phải lật sang trái) */
+        .page.flipped {
+            transform: rotateY(-180deg);
+            z-index: 2;
+        }
+        
+        /* Hiệu ứng gợn giấy */
+        .page-content {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .photo-frame {
+            background: white;
+            padding: 10px;
+            padding-bottom: 30px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1), 0 6px 20px rgba(0,0,0,0.1);
+            transform: rotate(-2deg);
+            margin-bottom: 20px;
+            max-width: 80%;
+            max-height: 60%;
+        }
+        
+        .photo-frame img {
+            max-width: 100%;
+            max-height: 250px;
+            object-fit: cover;
+            border: 1px solid #ddd;
+        }
+
+        /* Nút điều khiển sách */
+        .book-controls {
+            position: absolute;
+            bottom: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 20;
+        }
+
+        .nav-btn {
+            background-color: var(--dark-pink);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background-color: #ff1493;
+            transform: translateY(-2px);
+        }
+        
+        .nav-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        /* Trình phát nhạc mini */
+        #music-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            background: white;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            cursor: pointer;
+            color: var(--dark-pink);
+            font-size: 1.2rem;
+            transition: transform 0.2s;
+        }
+
+        #music-player:hover {
+            transform: scale(1.1);
+        }
+
+        /* Toast thông báo */
+        #toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background-color: #ef4444; /* Đỏ lỗi */
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            z-index: 1000;
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        #toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Responsive cho thiết bị di động (đặc biệt tối ưu iPhone 14/14 Plus) */
+        @media (max-width: 768px) {
+            #book-screen {
+                width: 92vw;
+                height: 72vh; /* Chừa không gian cho nút bấm bên dưới */
+                margin-top: -30px;
+            }
+            .page {
+                width: 100%;
+                transform-origin: center center;
+            }
+            .page.left-page {
+                display: none;
+            }
+            .page {
+                 right: 0;
+                 left: 0;
+                 transform-origin: center;
+            }
+            .page.flipped {
+                transform: rotateY(-180deg) scale(0.9);
+                opacity: 0;
+                pointer-events: none;
+            }
+            .back {
+                display: none;
+            }
+            .front {
+                box-shadow: none;
+                border-radius: 12px;
+                padding: 1.5rem 1rem; /* Giảm padding trên mobile */
+            }
+            .book {
+                 box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            }
+            /* Chỉnh lại font size cho mobile */
+            .romantic-font.text-5xl { font-size: 2.75rem; line-height: 1.2; }
+            .romantic-font.text-4xl { font-size: 2.25rem; }
+            .text-lg { font-size: 1rem; }
+            
+            /* Chỉnh khung ảnh cho mobile */
+            .photo-frame {
+                max-width: 95%;
+                padding: 8px;
+                padding-bottom: 25px;
+                margin-bottom: 10px;
+            }
+            .photo-frame img {
+                max-height: 220px; /* Vừa vặn màn hình iPhone 14 */
+            }
+            
+            /* Nút điều khiển */
+            .book-controls {
+                bottom: -65px;
+                width: 100%;
+                justify-content: center;
+                gap: 15px;
+            }
+            .nav-btn {
+                padding: 10px 16px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="balloon-container"></div>
+
+    <div id="gift-screen">
+        <!-- Đã tăng mb-10 thành mb-20 để tạo khoảng cách rộng hơn với hộp quà -->
+        <div class="text-center mb-20">
+            <h1 class="romantic-font text-5xl md:text-6xl text-pink-600 mb-2 drop-shadow-md">Gửi Anhee...</h1>
+            <p class="text-gray-600 text-lg md:text-xl">Anh có một món quà nhỏ dành cho em</p>
+        </div>
+
+        <!-- Đã thêm mt-8 để đẩy hộp quà xuống thấp thêm 1 xíu nữa -->
+        <div class="gift-box-container mt-8" id="gift-box" onclick="triggerPasswordRequest()">
+            <div class="gift-lid">
+                <div class="gift-bow">
+                    <div class="bow-left"></div>
+                    <div class="bow-right"></div>
+                </div>
+            </div>
+            <div class="gift-box">
+                <div class="gift-ribbon-vertical"></div>
+                <div class="gift-ribbon-horizontal"></div>
+                <div class="gift-tag">Anhee</div>
+            </div>
+        </div>
+
+        <div id="password-form" class="mt-12 bg-white p-6 rounded-xl shadow-lg text-center">
+            <p class="text-pink-500 font-semibold mb-4 text-lg">Mật khẩu để mở là gì nhỉ? 💕</p>
+            <div class="flex gap-2 justify-center">
+                <input type="password" id="password-input" placeholder="Nhập mật khẩu..." class="border-2 border-pink-200 rounded-lg px-4 py-2 focus:outline-none focus:border-pink-500 transition-colors w-40 md:w-auto text-center">
+                <button onclick="checkPassword()" class="bg-pink-500 hover:bg-pink-600 text-white px-5 py-2 rounded-lg transition-colors font-semibold shadow-md">Mở</button>
+            </div>
+            <p class="text-sm text-gray-400 mt-3 italic">Gợi ý: 28</p>
+        </div>
+    </div>
+
+    <div id="book-screen">
+        <div class="book" id="the-book">
+            <!-- Các trang sách sẽ được render bằng JavaScript ở đây -->
+        </div>
+
+        <div class="book-controls">
+            <button id="prev-btn" class="nav-btn" onclick="turnPage('prev')" disabled>
+                <i class="fa-solid fa-chevron-left"></i> Trang trước
+            </button>
+            <button id="next-btn" class="nav-btn" onclick="turnPage('next')">
+                Trang sau <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <div id="music-player" onclick="toggleMusic()" title="Bật/Tắt Nhạc">
+        <i class="fa-solid fa-volume-xmark" id="music-icon"></i>
+    </div>
+    
+    <!-- URL nhạc không bản quyền lãng mạn nhẹ nhàng -->
+    <audio id="bg-music" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-beautiful-dream-493.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="toast">Mật khẩu sai rồi ngốc ạ! 🥺</div>
+
+    <script>
+        // --- 1. Dữ liệu cho Cuốn Sách ---
+        // Bạn có thể tùy chỉnh thông điệp và hình ảnh ở đây
+        const pagesData = [
+            {
+                type: 'cover',
+                content: `
+                    <h1 class="romantic-font text-5xl md:text-6xl text-pink-600 mb-6 drop-shadow">Happy Birthday<br>Anhee</h1>
+                    <p class="text-gray-700 text-base md:text-lg leading-relaxed px-2 md:px-4">
+                        Chúc mừng sinh nhật cô gái bé nhỏ của anh!<br>
+                        Trang web này là một món quà nhỏ anh tự tay chuẩn bị.<br>
+                        Hãy lật trang để xem tiếp nhé.
+                    </p>
+                    <div class="mt-6 md:mt-8 text-pink-400 text-3xl md:text-4xl animate-bounce">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                `
+            },
+            {
+                type: 'photo',
+                imageUrl: 'https://placehold.co/400x300/ffb6c1/ffffff?text=Anh+Va+Em', // Thay bằng link ảnh thật
+                caption: 'Nhớ ngày đầu tiên mình hẹn hò không? Bầu trời hôm đó cũng đẹp như nụ cười của em vậy.'
+            },
+            {
+                type: 'photo',
+                imageUrl: 'https://placehold.co/300x400/ff69b4/ffffff?text=Ky+Niem+1', // Thay bằng link ảnh thật
+                caption: 'Mỗi khoảnh khắc bên em đều là một kỷ niệm vô giá mà anh luôn trân trọng.'
+            },
+            {
+                type: 'message',
+                content: `
+                    <h2 class="romantic-font text-4xl md:text-5xl text-pink-500 mb-4">Gửi ngàn lời yêu</h2>
+                    <p class="text-gray-700 text-sm md:text-md leading-relaxed px-4 md:px-6 text-justify">
+                        Tuổi mới mong em luôn vui vẻ, hạnh phúc và cười thật nhiều nhé. 
+                        Anh hứa sẽ luôn ở bên, che chở và đồng hành cùng em trên mọi chặng đường sắp tới. 
+                        Cảm ơn em vì đã đến và làm cho cuộc sống của anh trở nên rực rỡ hơn.<br><br>
+                        Yêu em rất nhiều! ❤️
+                    </p>
+                `
+            },
+            {
+                type: 'photo',
+                imageUrl: 'https://placehold.co/400x300/ff9a9e/ffffff?text=Du+Lich+Cung+Nhau', // Thay bằng link ảnh thật
+                caption: 'Những chuyến đi cùng em luôn là những hành trình tuyệt vời nhất.'
+            },
+            {
+                type: 'photo',
+                imageUrl: 'https://placehold.co/300x400/fecfef/ffffff?text=Nu+Cuoi+Cua+Em', // Thay bằng link ảnh thật
+                caption: 'Chỉ cần nhìn thấy em cười, mọi muộn phiền trong anh đều tan biến.'
+            },
+            {
+                type: 'message',
+                content: `
+                    <h2 class="romantic-font text-4xl md:text-5xl text-pink-500 mb-4">Cảm ơn em</h2>
+                    <p class="text-gray-700 text-sm md:text-md leading-relaxed px-4 md:px-6 text-justify">
+                        Cảm ơn em vì đã luôn bao dung, thấu hiểu và ở bên anh. 
+                        Từng ngày trôi qua, anh lại càng thấy mình may mắn vì có em trong đời.
+                    </p>
+                `
+            },
+            {
+                type: 'photo',
+                imageUrl: 'https://placehold.co/400x300/a18cd1/ffffff?text=Ngay+Dac+Biet', // Thay bằng link ảnh thật
+                caption: 'Lưu giữ từng khoảnh khắc ngọt ngào bên nhau.'
+            },
+            {
+                type: 'photo',
+                imageUrl: 'https://placehold.co/300x400/fad0c4/ffffff?text=Nam+Tay+Nhau', // Thay bằng link ảnh thật
+                caption: 'Hãy cứ nắm chặt tay nhau bước tiếp những ngày tháng sau này nhé.'
+            },
+            {
+                type: 'message',
+                content: `
+                    <h2 class="romantic-font text-4xl md:text-5xl text-pink-500 mb-4">Mãi Yêu!</h2>
+                    <p class="text-gray-700 text-sm md:text-md leading-relaxed px-4 md:px-6 text-center">
+                        Một lần nữa, chúc Anhee của anh sinh nhật thật vui vẻ!<br>
+                        Mãi mãi xinh đẹp, bình an và hạnh phúc nhé.<br><br>
+                        Anh yêu em! ❤️
+                    </p>
+                `
+            }
+        ];
+
+        let currentPage = 0;
+        const totalPages = pagesData.length;
+        const correctPassword = "28"; // ĐỔI MẬT KHẨU TẠI ĐÂY
+
+        // --- 2. Khởi tạo hiệu ứng bóng bay ---
+        function createBalloons() {
+            const container = document.getElementById('balloon-container');
+            const colors = ['rgba(255,105,180,0.7)', 'rgba(255,182,193,0.7)', 'rgba(255,192,203,0.7)', 'rgba(219,112,147,0.7)', 'rgba(255,240,245,0.8)'];
+            
+            for (let i = 0; i < 25; i++) {
+                const balloon = document.createElement('div');
+                balloon.classList.add('balloon');
+                
+                // Random vị trí, màu sắc, kích thước và thời gian bay
+                balloon.style.left = Math.random() * 100 + 'vw';
+                balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                const sizeScale = 0.6 + Math.random() * 0.8; // Kích thước từ 0.6 đến 1.4
+                balloon.style.transform = `scale(${sizeScale})`;
+                
+                balloon.style.animationDuration = (10 + Math.random() * 15) + 's';
+                balloon.style.animationDelay = (Math.random() * 10) + 's';
+                
+                container.appendChild(balloon);
+            }
+        }
+
+        // --- 3. Logic Hộp quà & Mật khẩu ---
+        function triggerPasswordRequest() {
+            const box = document.getElementById('gift-box');
+            box.classList.add('opening');
+            
+            setTimeout(() => {
+                document.getElementById('password-form').classList.add('active');
+                document.getElementById('password-input').focus();
+            }, 600);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.innerText = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function checkPassword() {
+            const input = document.getElementById('password-input').value;
+            if (input === correctPassword) {
+                // Hiệu ứng chuyển màn hình
+                document.getElementById('gift-screen').style.opacity = '0';
+                document.getElementById('gift-screen').style.transform = 'scale(1.1)';
+                
+                // Cố gắng tự động phát nhạc (có thể bị trình duyệt chặn)
+                playMusic();
+
+                setTimeout(() => {
+                    document.getElementById('gift-screen').style.display = 'none';
+                    const bookScreen = document.getElementById('book-screen');
+                    bookScreen.style.display = 'block';
+                    
+                    // Render sách sau khi hiện màn hình
+                    renderBook();
+                }, 800);
+            } else {
+                showToast("Mật khẩu sai rồi ngốc ạ! 🥺");
+                // Lắc ô input
+                const inputEl = document.getElementById('password-input');
+                inputEl.style.transform = 'translateX(-10px)';
+                setTimeout(() => inputEl.style.transform = 'translateX(10px)', 100);
+                setTimeout(() => inputEl.style.transform = 'translateX(-10px)', 200);
+                setTimeout(() => inputEl.style.transform = 'translateX(0)', 300);
+            }
+        }
+
+        // Cho phép ấn Enter để submit pass
+        document.getElementById('password-input').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                checkPassword();
+            }
+        });
+
+        // --- 4. Logic Sách lật (Flipbook) ---
+        function renderBook() {
+            const bookEl = document.getElementById('the-book');
+            bookEl.innerHTML = ''; // Xóa content cũ
+
+            const isMobile = window.innerWidth <= 768;
+
+            if (isMobile) {
+                // Render kiểu mobile: Mỗi trang là một div độc lập chồng lên nhau
+                pagesData.forEach((data, index) => {
+                    const page = document.createElement('div');
+                    page.className = `page mobile-page ${index === 0 ? '' : 'flipped'}`;
+                    page.style.zIndex = totalPages - index; // Trang đầu nằm trên cùng
+                    page.innerHTML = `
+                        <div class="front">
+                            <div class="page-content">
+                                ${generatePageHTML(data)}
+                            </div>
+                        </div>
+                    `;
+                    bookEl.appendChild(page);
+                });
+            } else {
+                // Render kiểu Desktop: Có độ dày, lật nửa trang (như sách thật)
+                // Cần 1 div giả lập mặt sau của bìa trước và các trang xen kẽ
+                
+                // Ở mức độ cơ bản nhất để chạy mượt, ta tạo các div "Page" có cả mặt trước (front) và mặt sau (back).
+                // Trang lật sẽ là nửa bên phải lật sang trái.
+                
+                // Vì cấu trúc yêu cầu chẵn lẻ, ta chia mảng data thành từng cặp [trang trái, trang phải]
+                // Trang đầu tiên (Bìa) luôn ở bên phải
+                
+                let html = '';
+                for(let i=0; i < pagesData.length; i++) {
+                    // Để đơn giản hóa logic lật 3D phức tạp, ta sẽ dùng phương pháp:
+                    // Mỗi phần tử data tạo thành 1 'tờ giấy' lật.
+                    // Mặt trước hiển thị data hiện tại.
+                    
+                    let pageZIndex = totalPages - i;
+                    
+                    html += `
+                        <div class="page desktop-page" id="page-${i}" style="z-index: ${pageZIndex}">
+                            <div class="front">
+                                <div class="page-content">
+                                    ${generatePageHTML(pagesData[i])}
+                                </div>
+                                <div style="position:absolute; bottom: 10px; right: 20px; color:#aaa; font-size:12px;">${i+1}</div>
+                            </div>
+                            <div class="back">
+                                <div class="page-content text-gray-400">
+                                    <i class="fa-solid fa-heart text-pink-100 text-8xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                // Thêm một trang bìa sau cùng
+                html += `
+                    <div class="page desktop-page" id="page-${pagesData.length}" style="z-index: 0">
+                        <div class="front">
+                            <div class="page-content text-center">
+                                <h3 class="romantic-font text-3xl text-pink-500 mb-4">The End</h3>
+                                <p>Mong em luôn cười tươi như thế!</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                bookEl.innerHTML = html;
+            }
+            updateControls();
+        }
+
+        function generatePageHTML(data) {
+            if (data.type === 'cover' || data.type === 'message') {
+                return data.content;
+            } else if (data.type === 'photo') {
+                return `
+                    <div class="photo-frame">
+                        <img src="${data.imageUrl}" alt="Kỷ niệm">
+                    </div>
+                    <p class="romantic-font text-2xl text-gray-700 mt-4 px-6">${data.caption}</p>
+                `;
+            }
+            return '';
+        }
+
+        function turnPage(direction) {
+            const isMobile = window.innerWidth <= 768;
+            const pages = document.querySelectorAll(isMobile ? '.mobile-page' : '.desktop-page');
+            
+            if (direction === 'next' && currentPage < pagesData.length) {
+                if(isMobile) {
+                    pages[currentPage].classList.add('flipped');
+                    if(currentPage + 1 < pages.length) {
+                        pages[currentPage + 1].classList.remove('flipped');
+                    }
+                } else {
+                    pages[currentPage].classList.add('flipped');
+                }
+                currentPage++;
+            } else if (direction === 'prev' && currentPage > 0) {
+                currentPage--;
+                if(isMobile) {
+                    pages[currentPage].classList.remove('flipped');
+                    if(currentPage + 1 < pages.length) {
+                        pages[currentPage + 1].classList.add('flipped');
+                    }
+                } else {
+                    pages[currentPage].classList.remove('flipped');
+                }
+            }
+            updateControls();
+        }
+
+        function updateControls() {
+            document.getElementById('prev-btn').disabled = currentPage === 0;
+            document.getElementById('next-btn').disabled = currentPage === (window.innerWidth <= 768 ? pagesData.length -1 : pagesData.length);
+        }
+
+        // --- 5. Trình phát nhạc ---
+        const audio = document.getElementById('bg-music');
+        const musicIcon = document.getElementById('music-icon');
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                audio.pause();
+                musicIcon.classList.remove('fa-volume-high', 'text-pink-500');
+                musicIcon.classList.add('fa-volume-xmark');
+            } else {
+                playMusic();
+            }
+            isPlaying = !isPlaying;
+        }
+
+        function playMusic() {
+            audio.play().then(() => {
+                isPlaying = true;
+                musicIcon.classList.remove('fa-volume-xmark');
+                musicIcon.classList.add('fa-volume-high', 'text-pink-500');
+            }).catch(error => {
+                console.log("Trình duyệt chặn autoplay âm thanh:", error);
+                // Giữ trạng thái tắt nếu lỗi
+                isPlaying = false;
+            });
+        }
+
+        // Khởi chạy khi load xong
+        window.onload = function() {
+            createBalloons();
+            // Lắng nghe resize để render lại sách nếu chuyển đổi giữa mobile và desktop
+            let timeout;
+            window.addEventListener('resize', () => {
+                clearTimeout(timeout);
+                timeout = setTimeout(() => {
+                    if (document.getElementById('book-screen').style.display === 'block') {
+                        // Reset trang về 0 khi resize qua lại để tránh lỗi hiển thị
+                        currentPage = 0; 
+                        renderBook();
+                    }
+                }, 200);
+            });
+        };
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday Anhee 💖</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap');
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #fdf2f8; /* pink-50 */
+            overflow: hidden;
+            touch-action: pan-y; /* Tối ưu cho điện thoại */
+        }
+
+        .title-font {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Hiệu ứng bong bóng / đom đóm bay */
+        .bubble {
+            position: absolute;
+            bottom: -20px;
+            background: rgba(255, 182, 193, 0.6);
+            border-radius: 50%;
+            animation: rise infinite ease-in;
+            pointer-events: none;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+        }
+
+        /* Hộp quà 3D */
+        .gift-container {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            margin-top: 2rem;
+        }
+        
+        .gift-container:hover {
+            transform: scale(1.05);
+        }
+
+        .gift-box {
+            width: 150px;
+            height: 120px;
+            background: linear-gradient(135deg, #f43f5e, #e11d48);
+            border-radius: 12px;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(225, 29, 72, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        .gift-lid {
+            width: 160px;
+            height: 35px;
+            background: linear-gradient(135deg, #fb7185, #f43f5e);
+            position: absolute;
+            top: -15px;
+            left: -5px;
+            border-radius: 6px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            transition: transform 0.5s ease;
+            z-index: 10;
+        }
+
+        .gift-ribbon-vertical, .gift-ribbon-horizontal {
+            position: absolute;
+            background: #fef08a; /* Vàng */
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+        }
+
+        .gift-ribbon-vertical {
+            width: 25px;
+            height: 100%;
+            left: 62.5px;
+        }
+
+        .gift-ribbon-horizontal {
+            width: 100%;
+            height: 25px;
+            top: 45px;
+        }
+
+        .gift-tag {
+            position: absolute;
+            right: -20px;
+            top: -10px;
+            background: #fff;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #e11d48;
+            transform: rotate(15deg);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 20;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 15px 35px rgba(225, 29, 72, 0.4); }
+            50% { box-shadow: 0 20px 50px rgba(225, 29, 72, 0.7); }
+            100% { box-shadow: 0 15px 35px rgba(225, 29, 72, 0.4); }
+        }
+
+        /* Lắc khi sai pass */
+        .shake {
+            animation: shake 0.5s;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            50% { transform: translateX(10px); }
+            75% { transform: translateX(-10px); }
+        }
+
+        /* Sách và trang */
+        .book-container {
+            width: 90vw;
+            max-width: 400px;
+            height: 70vh; /* Tối ưu cho màn hình điện thoại cao như IP 14 */
+            max-height: 600px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: url('https://www.transparenttextures.com/patterns/rice-paper-2.png'), #fffaf0;
+            transition: transform 0.6s ease-in-out, opacity 0.6s ease-in-out;
+            opacity: 0;
+            transform: translateX(100%);
+            z-index: 1;
+        }
+
+        .page.active {
+            opacity: 1;
+            transform: translateX(0);
+            z-index: 10;
+        }
+
+        .page.prev {
+            opacity: 0;
+            transform: translateX(-100%);
+            z-index: 1;
+        }
+
+        /* Phân trang / Nút bấm */
+        .nav-btn {
+            position: absolute;
+            bottom: 15px;
+            background: rgba(244, 114, 182, 0.8);
+            color: white;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 50;
+            transition: background 0.3s;
+        }
+        .nav-btn:hover { background: rgba(236, 72, 153, 1); }
+        .nav-btn.disabled { opacity: 0.3; pointer-events: none; }
+        .nav-prev { left: 20px; }
+        .nav-next { right: 20px; }
+
+        /* Nút vân tay */
+        .fingerprint-wrapper {
+            position: relative;
+            width: 80px;
+            height: 100px;
+            margin: 20px auto;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: none;
+        }
+        
+        .fingerprint-icon {
+            font-size: 5rem;
+            color: #fbcfe8; /* pink-200 */
+            transition: color 0.3s;
+            position: absolute;
+            top: 0; left: 0;
+            z-index: 2;
+        }
+
+        /* Lớp phủ báo hiệu quá trình giữ */
+        .fingerprint-fill {
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 100%;
+            height: 0%; /* Sẽ tăng dần bằng JS */
+            background-color: #ec4899; /* pink-500 */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 5rem;
+            overflow: hidden;
+            z-index: 3;
+            transition: height 0.1s linear;
+        }
+        
+        /* Hiệu ứng tỏa sáng khi chạm */
+        .fingerprint-wrapper:active .fingerprint-icon,
+        .fingerprint-wrapper.active .fingerprint-icon {
+            filter: drop-shadow(0 0 15px #f472b6);
+        }
+
+        /* Màn hình cuối cùng (Final Surprise) */
+        #screen-final {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: radial-gradient(circle at center, #1a1a2e 0%, #0f0f1a 100%);
+            display: none;
+            opacity: 0;
+            z-index: 100;
+            overflow: hidden;
+            transition: opacity 2s ease;
+        }
+
+        /* Hiệu ứng bay bồng bềnh liên tục cho ảnh ở màn cuối */
+        @keyframes floatPhotoContinuous {
+            0% { 
+                transform: translate(0, 0) rotate(var(--rot)) scale(var(--scl)); 
+                opacity: 0; 
+            }
+            15% { opacity: 0.8; }
+            85% { opacity: 0.8; }
+            100% { 
+                transform: translate(var(--tx), var(--ty)) rotate(calc(var(--rot) + 40deg)) scale(var(--scl)); 
+                opacity: 0; 
+            }
+        }
+
+        .memory-photo {
+            position: absolute;
+            background: white;
+            padding: 8px 8px 25px 8px; /* Kiểu Polaroid */
+            border-radius: 4px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), z-index 0s;
+        }
+
+        .memory-photo img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 2px;
+            pointer-events: none; /* Tránh cản trở event touch của thẻ cha */
+        }
+
+        /* Chữ Happy Birthday khổng lồ */
+        .final-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            width: 90%;
+            z-index: 300;
+            pointer-events: none; /* Để có thể chạm vào ảnh bay phía sau chữ */
+        }
+        
+        .final-text h1 {
+            color: #fbcfe8;
+            text-shadow: 0 0 20px #e11d48, 0 0 40px #be123c, 2px 2px 10px rgba(0,0,0,0.9); /* Bóng đen và phát sáng kết hợp */
+            line-height: 1.3;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen relative">
+
+    <!-- Audio Player -->
+    <audio id="bg-music" loop>
+        <source src="D:\@PROJECTS\HAPPY BIRTHDAY TO ANHEE\audio\noi-nay-co-anh.mp3?filename=romantic-piano-114488.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="music-toggle" class="fixed bottom-4 right-4 z-50 bg-white/80 p-3 rounded-full shadow-lg text-pink-500 hover:text-pink-600 focus:outline-none">
+        <i class="fas fa-volume-mute text-xl" id="music-icon"></i>
+    </button>
+
+    <!-- MÀN HÌNH 1: MỞ QUÀ -->
+    <div id="screen-intro" class="text-center w-full max-w-md px-4 flex flex-col items-center">
+        <h1 class="title-font text-5xl md:text-6xl text-pink-600 font-bold mb-12 drop-shadow-md">
+            Happy Birthday!
+        </h1>
+        
+        <p class="text-gray-600 mb-10 text-lg font-medium">Bấm vào hộp quà để nhận điều bất ngờ nhé 💖</p>
+        
+        <div class="gift-container" onclick="showPasswordScreen()">
+            <div class="gift-box">
+                <div class="gift-ribbon-vertical"></div>
+                <div class="gift-ribbon-horizontal"></div>
+                <div class="gift-tag">For Anhee</div>
+            </div>
+            <div class="gift-lid" id="gift-lid"></div>
+        </div>
+    </div>
+
+    <!-- MÀN HÌNH 2: NHẬP MẬT KHẨU -->
+    <div id="screen-password" class="hidden text-center w-full max-w-sm px-4">
+        <h2 class="title-font text-4xl text-pink-500 font-bold mb-6">Mật mã yêu thương?</h2>
+        <div class="bg-white p-6 rounded-2xl shadow-xl border border-pink-100" id="pass-box">
+            <p class="text-sm text-gray-500 mb-4">Hãy nhập con số đặc biệt của 2 chúng mình nhaaa!!!</p>
+            <input type="password" id="password-input" class="w-full text-center text-2xl tracking-widest px-4 py-3 border-2 border-pink-200 rounded-lg focus:outline-none focus:border-pink-500 mb-4 transition-colors" placeholder="••••">
+            <button onclick="checkPassword()" class="w-full bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 px-4 rounded-lg transition-colors shadow-md">
+                Mở Khóa 🔓
+            </button>
+            <p id="pass-error" class="text-red-500 text-sm mt-3 opacity-0 transition-opacity">Sai mật khẩu rồi iu ơiii!</p>
+        </div>
+    </div>
+
+    <!-- MÀN HÌNH 3: CUỐN SÁCH -->
+    <div id="screen-book" class="book-container hidden">
+        <!-- Các trang sách sẽ được render bằng JS vào đây -->
+        
+        <!-- Nút điều hướng -->
+        <div class="nav-btn nav-prev disabled" onclick="prevPage()"><i class="fas fa-chevron-left"></i></div>
+        <div class="nav-btn nav-next" onclick="nextPage()"><i class="fas fa-chevron-right"></i></div>
+    </div>
+
+    <!-- MÀN HÌNH CUỐI: BẤT NGỜ -->
+    <div id="screen-final">
+        <!-- Đom đóm background -->
+        <div id="fireflies-container"></div>
+        
+        <div class="final-text">
+            <h1 class="title-font text-5xl md:text-7xl font-bold">
+                Happy Birthday <br> to Anhee
+                <br>
+                <span class="text-3xl md:text-5xl mt-4 inline-block text-pink-400">Yêu em nhiều nhiều nhiều ạ!!!!</span>
+            </h1>
+        </div>
+        
+        <div id="floating-photos-container" class="absolute top-0 left-0 w-full h-full pointer-events-none">
+            <!-- Ảnh bay sẽ chèn vào đây -->
+        </div>
+    </div>
+
+    <script>
+        // --- CẤU HÌNH DỮ LIỆU ---
+        
+        // 1. Dữ liệu cuốn sách (10 trang)
+        const pagesData = [
+            { 
+                type: 'text',
+                content: '<h2 class="title-font text-4xl text-pink-600 mb-4">Gửi Anhee,</h2><p class="text-gray-700 text-lg leading-relaxed text-justify">Hôm nay là một ngày vô cùng đặc biệt. Ngày mà một thiên thần đã xuất hiện mang theo nụ cười làm bừng sáng cả thế giới của anh.</p>' 
+            },
+            {
+                type: 'image',
+                imageUrl: 'https://placehold.co/400x500/ffb6c1/ffffff?text=Anh+Va+Em'
+            },
+            {
+                type: 'text',
+                content: '<p class="text-gray-700 text-lg leading-relaxed text-justify">Mỗi khoảnh khắc ở bên em đều là những kỷ niệm tuyệt vời nhất mà anh trân trọng. Cảm ơn em vì đã đến và ở lại bên anh.</p>'
+            },
+            {
+                type: 'image',
+                imageUrl: 'https://placehold.co/400x300/ff69b4/ffffff?text=Ky+Niem+1'
+            },
+            {
+                type: 'text',
+                content: '<p class="text-gray-700 text-lg leading-relaxed text-justify">Anh nhớ những buổi chiều dạo phố, những cái nắm tay thật chặt, và cả những lúc em cười tít cả mắt. Trông em lúc đó đáng yêu cực kỳ!</p>'
+            },
+            {
+                type: 'image',
+                imageUrl: 'https://placehold.co/300x400/da70d6/ffffff?text=Ky+Niem+2'
+            },
+            {
+                type: 'text', content: '<p class="text-gray-700 text-lg leading-relaxed text-justify">Tuổi mới mong em luôn xinh đẹp, rạng rỡ và đạt được mọi ước mơ. Anh sẽ luôn ở phía sau ủng hộ và che chở cho em.</p>'
+            },
+            {
+                type: 'image', imageUrl: 'https://placehold.co/500x500/ff1493/ffffff?text=Ky+Niem+3'
+            },
+            {
+                type: 'image', imageUrl: 'https://placehold.co/500x500/ff1493/ffffff?text=Ky+Niem+3'
+            },
+            {
+                type: 'text', content: '<h2 class="title-font text-3xl text-pink-600 mb-4 text-center">Chúc mừng sinh nhật, công chúa nhỏ!</h2><p class="text-center text-pink-500"><i class="fas fa-heart text-2xl animate-pulse"></i></p>'
+            },
+            {
+                type: 'fingerprint'
+            } // Trang cuối yêu cầu chạm vân tay
+        ];
+
+        // 2. Danh sách ẢNH BỔ SUNG cho màn hình cuối cùng (có thể dán thêm nhiều link)
+        const extraFinalPhotos = [
+            'https://placehold.co/300x300/8a2be2/ffffff?text=Extra+1',
+            'https://placehold.co/300x300/4b0082/ffffff?text=Extra+2',
+            'https://placehold.co/300x300/00ced1/ffffff?text=Extra+3',
+            'https://placehold.co/300x300/ff4500/ffffff?text=Extra+4'
+        ];
+
+
+        // --- BIẾN TRẠNG THÁI ---
+        let currentPage = 0;
+        let isMusicPlaying = false;
+        let holdTimer;
+        let holdProgress = 0;
+        const music = document.getElementById('bg-music');
+        const musicToggle = document.getElementById('music-toggle');
+        const musicIcon = document.getElementById('music-icon');
+
+        // --- HÀM XỬ LÝ ---
+
+        // Nhạc nền
+        musicToggle.addEventListener('click', () => {
+            if (isMusicPlaying) {
+                music.pause();
+                musicIcon.classList.replace('fa-volume-up', 'fa-volume-mute');
+            } else {
+                music.play();
+                musicIcon.classList.replace('fa-volume-mute', 'fa-volume-up');
+            }
+            isMusicPlaying = !isMusicPlaying;
+        });
+
+        // Tạo bong bóng nền cho màn hình đầu
+        function createBubbles() {
+            for(let i=0; i<15; i++) {
+                let bubble = document.createElement('div');
+                bubble.className = 'bubble';
+                let size = Math.random() * 20 + 10;
+                bubble.style.width = size + 'px';
+                bubble.style.height = size + 'px';
+                bubble.style.left = Math.random() * 100 + 'vw';
+                bubble.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                bubble.style.animationDelay = Math.random() * 3 + 's';
+                document.body.appendChild(bubble);
+            }
+        }
+        createBubbles();
+
+        // Chuyển từ Hộp quà sang Nhập Pass
+        function showPasswordScreen() {
+            document.getElementById('gift-lid').style.transform = 'translateY(-30px) rotate(-15deg)';
+            
+            // Tự động bật nhạc nếu chưa bật
+            if(!isMusicPlaying) {
+                music.play().then(() => {
+                    isMusicPlaying = true;
+                    musicIcon.classList.replace('fa-volume-mute', 'fa-volume-up');
+                }).catch(e => console.log("Trình duyệt chặn autoplay audio"));
+            }
+
+            setTimeout(() => {
+                document.getElementById('screen-intro').classList.add('hidden');
+                document.getElementById('screen-password').classList.remove('hidden');
+            }, 800);
+        }
+
+        // Kiểm tra mật khẩu
+        function checkPassword() {
+            const input = document.getElementById('password-input').value;
+            const passBox = document.getElementById('pass-box');
+            const errorMsg = document.getElementById('pass-error');
+
+            if (input === '28') {
+                document.getElementById('screen-password').classList.add('hidden');
+                initBook();
+            } else {
+                passBox.classList.add('shake');
+                errorMsg.style.opacity = '1';
+                setTimeout(() => {
+                    passBox.classList.remove('shake');
+                }, 500);
+            }
+        }
+
+        // --- LOGIC CUỐN SÁCH ---
+        function initBook() {
+            const book = document.getElementById('screen-book');
+            book.classList.remove('hidden');
+            book.style.display = 'block';
+            
+            setTimeout(() => { book.style.opacity = '1'; }, 100);
+
+            // Xóa bong bóng nền
+            document.querySelectorAll('.bubble').forEach(b => b.remove());
+
+            renderPages();
+            updateNavigation();
+        }
+
+        function renderPages() {
+            const book = document.getElementById('screen-book');
+            // Giữ lại 2 nút nav, xóa các page cũ nếu có
+            const pagesToRemove = book.querySelectorAll('.page');
+            pagesToRemove.forEach(p => p.remove());
+
+            pagesData.forEach((data, index) => {
+                const pageEl = document.createElement('div');
+                pageEl.className = `page ${index === 0 ? 'active' : ''}`;
+                pageEl.id = `page-${index}`;
+
+                if (data.type === 'text') {
+                    pageEl.innerHTML = `<div class="p-4">${data.content}</div>`;
+                } else if (data.type === 'image') {
+                    pageEl.innerHTML = `
+                        <div class="bg-white p-3 rounded shadow-md transform rotate-2">
+                            <img src="${data.imageUrl}" alt="Memory" class="w-full max-h-64 object-cover border border-gray-200">
+                        </div>`;
+                } else if (data.type === 'fingerprint') {
+                    // Cấu trúc trang vân tay
+                    pageEl.innerHTML = `
+                        <h2 class="title-font text-3xl text-pink-600 mb-6 text-center">Bước cuối cùng...</h2>
+                        <p class="text-gray-600 text-center mb-8">Hãy chạm vào ngón để cảm nhận nhịp tim nhé ❤️</p>
+                        <div class="fingerprint-wrapper" id="fingerprint-btn">
+                            <i class="fas fa-fingerprint fingerprint-icon"></i>
+                            <i class="fas fa-fingerprint fingerprint-fill" id="hold-progress-bar"></i>
+                        </div>
+                        <p id="hold-msg" class="text-pink-500 font-semibold mt-6 h-6 text-center transition-all"></p>
+                    `;
+                }
+                
+                book.appendChild(pageEl);
+            });
+
+            // Gắn sự kiện cho trang vân tay (sau khi DOM đã được render)
+            setupFingerprintEvent();
+        }
+
+        function updateNavigation() {
+            const prevBtn = document.querySelector('.nav-prev');
+            const nextBtn = document.querySelector('.nav-next');
+            
+            if (currentPage === 0) prevBtn.classList.add('disabled');
+            else prevBtn.classList.remove('disabled');
+
+            if (currentPage === pagesData.length - 1) nextBtn.classList.add('disabled');
+            else nextBtn.classList.remove('disabled');
+        }
+
+        function prevPage() {
+            if (currentPage > 0) {
+                document.getElementById(`page-${currentPage}`).classList.remove('active');
+                currentPage--;
+                document.getElementById(`page-${currentPage}`).classList.remove('prev');
+                document.getElementById(`page-${currentPage}`).classList.add('active');
+                updateNavigation();
+            }
+        }
+
+        function nextPage() {
+            if (currentPage < pagesData.length - 1) {
+                document.getElementById(`page-${currentPage}`).classList.remove('active');
+                document.getElementById(`page-${currentPage}`).classList.add('prev');
+                currentPage++;
+                document.getElementById(`page-${currentPage}`).classList.add('active');
+                updateNavigation();
+            }
+        }
+
+        // --- LOGIC CHẠM VÂN TAY (TRANG CUỐI) ---
+        function setupFingerprintEvent() {
+            const btn = document.getElementById('fingerprint-btn');
+            if(!btn) return;
+            
+            const progressBar = document.getElementById('hold-progress-bar');
+            const msg = document.getElementById('hold-msg');
+            
+            let isHolding = false;
+            let isSurpriseTriggered = false;
+
+            // Xử lý giữ phím/chạm
+            const startHold = (e) => {
+                if(e.cancelable) e.preventDefault(); // Tránh scroll/zoom trên đt
+                if(holdProgress >= 100 || isSurpriseTriggered) return;
+                
+                if (isHolding) return;
+                isHolding = true;
+
+                clearInterval(holdTimer);
+                
+                msg.innerText = "Hãy giữ mãi, đừng rời ra tay anh nhaa...";
+                msg.style.color = "#ec4899";
+                btn.classList.add('active');
+
+                holdTimer = setInterval(() => {
+                    // Tăng 0.8% mỗi 20ms => Khoảng 2.5 giây để đầy 100%
+                    holdProgress += 0.8; 
+                    progressBar.style.height = `${holdProgress}%`;
+
+                    if(holdProgress >= 100) {
+                        clearInterval(holdTimer);
+                        isSurpriseTriggered = true;
+                        triggerFinalSurprise();
+                    }
+                }, 20);
+            };
+
+            const stopHold = (e) => {
+                if(e.cancelable) e.preventDefault();
+                isHolding = false;
+                clearInterval(holdTimer);
+                btn.classList.remove('active');
+
+                if (holdProgress > 0 && holdProgress < 100 && !isSurpriseTriggered) {
+                    holdProgress = 0;
+                    progressBar.style.height = '0%';
+                    msg.innerText = "Hãy giữ mãi, đừng buông tay nhau ra em nhaaa... 🥺";
+                    msg.style.color = "#ef4444"; // Đỏ
+                }
+            };
+
+            // Gắn sự kiện cho cả Chuột và Cảm ứng
+            btn.addEventListener('mousedown', startHold);
+            btn.addEventListener('touchstart', startHold, {passive: false});
+            
+            btn.addEventListener('mouseup', stopHold);
+            btn.addEventListener('mouseleave', stopHold);
+            btn.addEventListener('touchend', stopHold);
+            btn.addEventListener('touchcancel', stopHold);
+        }
+
+        // --- MÀN HÌNH BẤT NGỜ CUỐI CÙNG ---
+        function triggerFinalSurprise() {
+            // Khóa an toàn: đảm bảo chỉ chạy 1 lần
+            if (document.getElementById('screen-final').style.display === 'block') return;
+
+            // 1. Mờ sách đi
+            const book = document.getElementById('screen-book');
+            book.style.opacity = '0';
+            
+            setTimeout(() => {
+                book.classList.add('hidden');
+                
+                // 2. Hiện màn hình final
+                const finalScreen = document.getElementById('screen-final');
+                finalScreen.style.display = 'block';
+                // Trigger reflow
+                void finalScreen.offsetWidth;
+                finalScreen.style.opacity = '1';
+
+                // 3. Khởi tạo ảnh bay và đom đóm
+                createFireflies();
+                createFloatingPhotos();
+                
+            }, 1000);
+        }
+
+        function createFireflies() {
+            const container = document.getElementById('fireflies-container');
+            for(let i=0; i<30; i++) {
+                let fly = document.createElement('div');
+                fly.style.position = 'absolute';
+                fly.style.width = '4px';
+                fly.style.height = '4px';
+                fly.style.backgroundColor = '#fef08a'; // Vàng nhạt
+                fly.style.borderRadius = '50%';
+                fly.style.boxShadow = '0 0 10px 2px #fde047';
+                
+                fly.style.left = Math.random() * 100 + 'vw';
+                fly.style.top = Math.random() * 100 + 'vh';
+                
+                // Animation nhấp nháy ngẫu nhiên
+                fly.animate([
+                    { opacity: 0, transform: 'scale(0.5)' },
+                    { opacity: 1, transform: 'scale(1.5)' },
+                    { opacity: 0, transform: 'scale(0.5)' }
+                ], {
+                    duration: 2000 + Math.random() * 3000,
+                    iterations: Infinity,
+                    direction: 'alternate',
+                    delay: Math.random() * 2000
+                });
+
+                container.appendChild(fly);
+            }
+        }
+
+        function createFloatingPhotos() {
+            const container = document.getElementById('floating-photos-container');
+            
+            // Lấy tất cả ảnh từ sách
+            const bookPhotos = pagesData.filter(p => p.type === 'image').map(p => p.imageUrl);
+            
+            // Gộp với ảnh bổ sung
+            const allPhotos = [...bookPhotos, ...extraFinalPhotos];
+
+            allPhotos.forEach((src, index) => {
+                const photoWrapper = document.createElement('div');
+                photoWrapper.className = 'memory-photo pointer-events-auto'; // Cho phép click/touch
+                
+                // Đặt vị trí xuất phát ngẫu nhiên
+                photoWrapper.style.left = (Math.random() * 80) + 'vw';
+                photoWrapper.style.top = (Math.random() * 80) + 'vh';
+                
+                // Tính toán hướng bay ngẫu nhiên (dùng CSS Variables)
+                // Ảnh sẽ bay một khoảng cách từ 40vw-80vw theo hướng ngẫu nhiên
+                const dirX = Math.random() > 0.5 ? 1 : -1;
+                const dirY = Math.random() > 0.5 ? 1 : -1;
+                const tx = dirX * (40 + Math.random() * 40) + 'vw';
+                const ty = dirY * (40 + Math.random() * 40) + 'vh';
+                
+                const rot = (Math.random() * 60 - 30); // Xoay -30 đến 30 độ
+                const scl = 0.7 + Math.random() * 0.4; // Scale 0.7 đến 1.1
+
+                photoWrapper.style.setProperty('--tx', tx);
+                photoWrapper.style.setProperty('--ty', ty);
+                photoWrapper.style.setProperty('--rot', rot + 'deg');
+                photoWrapper.style.setProperty('--scl', scl);
+                
+                // Nội dung ảnh
+                photoWrapper.innerHTML = `<img src="${src}" alt="Memory">`;
+                
+                // Gán animation CSS
+                const duration = 15 + Math.random() * 20; // Trôi trong 15-35 giây 1 vòng
+                const delay = index * 0.5; // Các ảnh xuất hiện lần lượt
+                
+                photoWrapper.style.animation = `floatPhotoContinuous ${duration}s linear infinite`;
+                photoWrapper.style.animationDelay = `${delay}s`;
+
+                container.appendChild(photoWrapper);
+            });
+        }
+    </script>
+</body>
+</html>
