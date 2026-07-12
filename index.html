@@ -532,8 +532,8 @@
                     pageEl.innerHTML = `<div class="p-4">${data.content}</div>`;
                 } else if (data.type === 'image') {
                     pageEl.innerHTML = `
-                        <div class="bg-white p-3 rounded shadow-md transform rotate-2">
-                            <img src="${data.imageUrl}" alt="Memory" class="w-full max-h-64 object-cover border border-gray-200">
+                        <div class="bg-white p-2.5 sm:p-3 rounded shadow-lg transform rotate-2 inline-block max-w-[95%]">
+                            <img src="${data.imageUrl}" alt="Memory" class="max-w-full h-auto max-h-[60vh] object-contain border border-gray-200 rounded-sm">
                         </div>`;
                 } else if (data.type === 'fingerprint') {
                     // Cấu trúc trang chạm bàn tay
